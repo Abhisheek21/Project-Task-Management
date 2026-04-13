@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Project',
+  typeNamePlural: 'Projects',
+  title: { value: 'project_name' },
+  description: { value: 'status' }
+}
+
+annotate view ZC_PRJ_HDR_007 with
+{
+
+  @UI.facet: [
+
+    {
+      id: 'General',
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Project Information',
+      position: 10
+    },
+
+    {
+      id: 'Tasks',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_Task',
+      label: 'Tasks',
+      position: 20
+    }
+
+  ]
+
+  @UI.identification: [{ position: 10, label: 'Project ID' }]
+  project_id;
+
+  @UI.identification: [{ position: 20, label: 'Project Name' }]
+  project_name;
+
+  
+  @UI.identification: [{ position: 30, label: 'Status' }]
+  @UI.lineItem: [{ position: 30, criticality: 'status_criticality' }]
+  @UI.dataPoint: {
+    title: 'Status',
+    criticality: 'status_criticality'
+  }
+  status;
+
+  @UI.identification: [{ position: 40, label: 'Start Date' }]
+  start_date;
+
+  @UI.identification: [{ position: 50, label: 'End Date' }]
+  end_date;
+
+}

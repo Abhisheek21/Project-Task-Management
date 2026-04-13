@@ -1,0 +1,5 @@
+@EndUserText.label: 'Project Task Service'
+define service ZUI_PRJ_007 {
+  expose ZC_PRJ_HDR_007  as Project;
+  expose ZC_PRJ_TASK_007 as Task;
+}

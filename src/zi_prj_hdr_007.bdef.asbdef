@@ -1,0 +1,25 @@
+unmanaged implementation in class zbp_i_prj_hdr_007 unique;
+strict ( 2 );
+
+define behavior for ZI_PRJ_HDR_007
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  association _Task { create; }
+}
+define behavior for ZI_PRJ_TASK_007
+lock dependent by _Project
+authorization dependent by _Project
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) project_id;
+
+  association _Project;
+}
